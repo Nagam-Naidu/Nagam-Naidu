@@ -1,180 +1,108 @@
-<h1 align="center">Hi, I'm Nagam Naidu 👋</h1>
+# Nagam Naidu
 
-<h3 align="center">Engineering Manager, QA · Agentic QA & AI Evaluation · Automation Architect</h3>
+**Engineering Manager, Quality Engineering**
+Agentic QA · LLM Evaluation · Test Automation Architecture
 
-<p align="center">
-  <i>I help teams ship AI products they can actually trust.</i>
-</p>
+Pune, India · [LinkedIn](https://www.linkedin.com/in/nagamnaidu/) · [Medium](https://medium.com/@jdnaidu15)
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/nagamnaidu/"><img src="https://img.shields.io/badge/LinkedIn-nagamnaidu-0A66C2?style=for-the-badge&logo=linkedin" /></a>
-  <a href="https://medium.com/@jdnaidu15"><img src="https://img.shields.io/badge/Medium-Read%20my%20articles-000000?style=for-the-badge&logo=medium" /></a>
-  <img src="https://img.shields.io/badge/📍-Pune,%20India-555555?style=for-the-badge" />
-</p>
+---
 
-***
-⚡ TL;DR
+## About
 
-🧪 I test things that don't give the same answer twice: LLM agents, MCP servers and AI-powered products.
-🤖 I build agentic QA: agents that plan, run and judge end-to-end validations, scored by DeepEval and traced in LangSmith, Langfuse and Braintrust.
-🏗️ I've spent years on automation at scale: Selenium Grid on Kubernetes, test sharding, automation as a service and performance gates in CI/CD.
-👥 I lead a QA team that works across several product squads, and I care as much about how the team works as about the tools it uses.
+I lead a quality engineering team that works across several product squads. My work sits where test automation meets AI. I design systems that check whether LLM agents, MCP servers and AI-driven products behave correctly, and I build the platforms that let a QA function scale.
 
-***
-🎯 The problem I'm obsessed with
+The central problem I work on is the test oracle for non-deterministic systems. Traditional automation assumes that the same input always gives the same output. AI systems break that assumption. My approach is to establish correctness by triangulating several independent signals: deterministic checks, LLM-as-judge evaluation, comparison against ground-truth data, trace analysis, and targeted human review. I've formalised this as the **Truth Stack**, a five-layer framework for agentic QA.
 
-Traditional test automation rests on one assumption: same input → same output → assert equals.
+> Evaluation is QA for AI.
 
-AI breaks that assumption. Ask an agent the same question twice and you might get two different answers, both correct, or one quietly wrong. The agent might also call the wrong tool, use stale data, or produce text that sounds right and isn't.
+---
 
-So the question I keep coming back to is this:
+## Focus Areas
 
-> How do you build a test oracle for a system that's allowed to be creative?
+| Area | Scope |
+|---|---|
+| Agentic QA | Agent-driven planning, execution and triage of end-to-end validations |
+| LLM Evaluation | Metric-based scoring of correctness, grounding, hallucination and task completion |
+| LLM Observability | Tracing and run analysis in LangSmith, Langfuse and Braintrust |
+| MCP Testing | Functional, security and load testing of Model Context Protocol servers |
+| QA Platforms | Automation as a service, test sharding, quality intelligence dashboards |
 
-My answer is to stop relying on a single assertion and triangulate truth from several independent signals. Those signals are deterministic checks, LLM-as-judge evaluation, ground-truth data comparison, trace inspection and human review where it matters. I've written this approach up as the Truth Stack, a five-layer framework for agentic QA.
+---
 
-> 💡 Evaluation is QA for AI. The discipline that made test automation trustworthy, meaning oracles, baselines, regression suites and CI gates, now has to apply to systems that don't behave the same way every time.
+## Agentic Validation Pipeline
 
-***
-🧭 How an agentic QA run works
+| Stage | Description |
+|---|---|
+| 1. Plan | A planner agent turns requirements into test scenarios |
+| 2. Execute | Executor agents run scenarios across UI (Playwright), API and MCP tool layers |
+| 3. Evaluate | DeepEval metrics combined with deterministic assertions |
+| 4. Trace | Each run is captured in LangSmith, Langfuse and Braintrust for root-cause analysis |
+| 5. Report | Results flow into the QA intelligence dashboard |
+| 6. Gate | A CI quality gate decides whether to release or triage |
 
-flowchart LR
-    A[📋 Requirement / user story] --> B[🧠 Planner agent<br/>designs test scenarios]
-    B --> C[⚙️ Executor agents]
-    C --> C1[🌐 UI · Playwright]
-    C --> C2[🔌 API]
-    C --> C3[🧩 MCP tools]
-    C1 & C2 & C3 --> D[⚖️ Evaluation<br/>DeepEval metrics + deterministic checks]
-    D --> E[🔍 Tracing<br/>LangSmith · Langfuse · Braintrust]
-    E --> F[📊 QA intelligence dashboard]
-    F --> G{🚦 CI quality gate}
-    G -->|pass| H[✅ Ship]
-    G -->|fail| I[🐞 Triage with full trace]
+---
 
-***
-🚀 Featured work
+## Selected Work
 
-🤖 Agentic framework for end-to-end validation
-The problem: Writing and maintaining end-to-end tests for AI features by hand doesn't scale. The features change weekly, and plain assertions can't judge free-text output.
-What I built: A framework where AI agents plan scenarios, run them across UI, API and MCP layers, and hand the results to DeepEval for scoring on relevance, faithfulness, hallucination and task completion. Every run is traced in LangSmith, Langfuse and Braintrust, so a failure arrives with the full reasoning chain attached, not just a red tick.
-Why it matters: QA moves from "did the button work?" to "was the answer right, grounded and safe?"
+### Agentic Framework for End-to-End Validation
+- **Problem:** Hand-written end-to-end tests can't keep up with AI features that change often, and fixed assertions can't judge free-text output.
+- **Approach:** AI agents plan and run scenarios across UI, API and MCP layers. DeepEval scores the outputs, and every run is fully traced.
+- **Outcome:** Validation now checks whether answers are correct, grounded and safe, not just whether the interface behaves.
 
-🧩 MCP server testing
-The problem: MCP servers are how agents reach real tools and data. If the agent picks the wrong tool, or the tool returns slightly wrong data, the whole answer is wrong, even when it sounds confident.
-What I built: Functional, security and performance/load testing for Model Context Protocol servers. It checks that the agent chooses the right tool, that responses are correct, and that the data returned matches the source of truth. Security probes look for vulnerabilities before users find them.
-Why it matters: An agent is only as trustworthy as the tools it calls.
+### MCP Server Testing
+- **Problem:** Agent reliability depends on the tools it calls. Picking the wrong tool, or getting subtly wrong data back, leads to confident but wrong answers.
+- **Approach:** Functional, security and load testing that checks tool selection, response correctness and data accuracy against the source of truth.
+- **Outcome:** Vulnerabilities and data defects are found before they reach users.
 
-📊 QA intelligence dashboard
-The problem: Quality data was spread across Jira, test runs and spreadsheets, so nobody had one honest answer to "how are we doing?"
-What I built: A live dashboard that brings test results, defects and team capacity into a single view (FastAPI · React · PostgreSQL, integrated with Jira).
-Why it matters: Conversations about quality stop being about opinions and start being about data. Capacity planning gets easier too.
+### QA Intelligence Dashboard
+- **Problem:** Quality signals were spread across Jira, test runs and spreadsheets.
+- **Approach:** A live dashboard that brings together test results, defects and team capacity. Built with FastAPI, React and PostgreSQL, and integrated with Jira.
+- **Outcome:** One shared, data-backed view for quality reviews and capacity planning.
 
-⚙️ Automation as a service + test sharding
-The problem: Each team ran automation its own way, with its own setup, and suites kept getting slower.
-What I built: A central automation service that any team can trigger on demand or from CI. Behind it, test sharding splits suites across parallel runners so wall-clock time stays low as coverage grows.
-Why it matters: Automation becomes a shared platform instead of a script someone has to babysit.
+### Automation as a Service and Test Sharding
+- **Problem:** Teams set up and ran automation inconsistently, and suites kept getting slower.
+- **Approach:** A central automation service that teams trigger on demand or from CI. Test sharding spreads suites across parallel runners.
+- **Outcome:** Automation became a shared platform, and execution time stays flat as coverage grows.
 
-***
-🛤️ My journey: from frameworks to agents
+---
 
-<table>
-<tr>
-<td width="25%" valign="top">
+## Earlier Work: Automation at Scale
 
-1️⃣ Build
-Getting automation right
+| Project | Summary |
+|---|---|
+| Kubernetes migration of an API test suite | Cut execution time from ~15 minutes to ~2 minutes, with autoscaling based on demand |
+| Selenium Grid on Kubernetes | Dynamic node scaling for parallel execution across clusters, with better fault tolerance |
+| Auto-scaling Selenium Grid on AWS | Large-scale parallel execution that cut suite run times sharply |
+| Continuous performance testing in CI/CD | Jenkins pipelines with Grafana dashboards that catch performance regressions during development |
+| Data validation pipelines | Checks for data integrity and accuracy across complex systems |
+| Real-time data replay framework | Replays production-like data scenarios to prove reliability before release |
+| Test automation frameworks | Pytest (unit and integration), Playwright (cross-browser), Puppeteer (UI performance), JMeter (API load) |
+| Containerised test environments | Docker-based environments for reproducible builds |
 
-Pytest framework for unit and integration tests
-Playwright cross-browser automation
-Puppeteer UI performance benchmarking
-JMeter API load and performance testing
-Dockerized, reproducible test environments
+---
 
-</td>
-<td width="25%" valign="top">
+## Technical Skills
 
-2️⃣ Scale
-Making it fast and parallel
+| Category | Tools |
+|---|---|
+| AI Evaluation and Observability | DeepEval, LangSmith, Langfuse, Braintrust, MCP, Ollama, Claude, OpenAI |
+| Test Automation | Python, Pytest, Playwright, Selenium, Puppeteer, JMeter |
+| Platform and Infrastructure | Docker, Kubernetes, AWS, Jenkins |
+| Data and Visualisation | FastAPI, React, PostgreSQL, Grafana, Apache Superset |
 
-Auto-scaling Selenium Grid on AWS
-Selenium Grid moved to Kubernetes with dynamic node scaling
-Kubernetes test execution across clusters
-Test sharding across parallel runners
-Automation as a service
+---
 
-</td>
-<td width="25%" valign="top">
+## Talks and Writing
 
-3️⃣ Observe
-Making quality visible
+- **AI Model Lab: A Unified Platform for AI Model Exploration and Evaluation.** BrowserStack Meetup, Pune, 2026
+- **The Truth Stack:** a triangulation-based framework for agentic QA
+- **QA Intelligence with Apache Superset**
 
-Continuous performance testing in CI/CD (Jenkins)
-Real-time Grafana dashboards
-Data validation pipelines
-Real-time data replay framework
-QA intelligence dashboard
+More articles on [Medium](https://medium.com/@jdnaidu15).
 
-</td>
-<td width="25%" valign="top">
+---
 
-4️⃣ Intelligence
-Testing AI, with AI
+## Contact
 
-Agentic end-to-end validation framework
-LLM evaluation with DeepEval
-Tracing in LangSmith, Langfuse and Braintrust
-MCP server testing
-System prompt diff and adversarial testing
-
-</td>
-</tr>
-</table>
-
-***
-🏆 Wins I'm proud of
-
-	Result
-⚡ API test suite → Kubernetes	Execution cut from ~15 min to ~2 min, with autoscaling based on demand
-🌐 Selenium Grid → Kubernetes	Nodes scale with the workload, so parallel runs got faster and more fault-tolerant across clusters
-📈 Performance testing in CI/CD	Performance regressions are caught during development, not after release, with live Grafana KPIs
-🔁 Data replay framework	Production-like data scenarios are replayed safely to prove reliability before go-live
-🤖 Agentic QA in practice	AI features are validated on answer quality, grounding and tool use, not just on UI behavior
-	***
-🛠️ Toolbox
-
-🧠 AI evaluation & observability
-![DeepEval](https://img.shields.io/badge/-DeepEval-333333?style=flat)![LangSmith](https://img.shields.io/badge/-LangSmith-333333?style=flat&logo=langchain)![Langfuse](https://img.shields.io/badge/-Langfuse-333333?style=flat)![Braintrust](https://img.shields.io/badge/-Braintrust-333333?style=flat)![MCP](https://img.shields.io/badge/-MCP-333333?style=flat)![Ollama](https://img.shields.io/badge/-Ollama-333333?style=flat&logo=ollama)![Claude](https://img.shields.io/badge/-Claude-333333?style=flat&logo=anthropic)![OpenAI](https://img.shields.io/badge/-OpenAI-333333?style=flat&logo=openai)
-🧪 Automation & performance
-![Python](https://img.shields.io/badge/-Python-333333?style=flat&logo=python)![Pytest](https://img.shields.io/badge/-Pytest-333333?style=flat&logo=pytest)![Playwright](https://img.shields.io/badge/-Playwright-333333?style=flat&logo=playwright)![Selenium](https://img.shields.io/badge/-Selenium-333333?style=flat&logo=selenium)![Puppeteer](https://img.shields.io/badge/-Puppeteer-333333?style=flat&logo=puppeteer)![JMeter](https://img.shields.io/badge/-JMeter-333333?style=flat&logo=apachejmeter)
-☁️ Platform & data
-![Docker](https://img.shields.io/badge/-Docker-333333?style=flat&logo=docker)![Kubernetes](https://img.shields.io/badge/-Kubernetes-333333?style=flat&logo=kubernetes)![AWS](https://img.shields.io/badge/-AWS-333333?style=flat&logo=amazon-aws)![Jenkins](https://img.shields.io/badge/-Jenkins-333333?style=flat&logo=jenkins)![Grafana](https://img.shields.io/badge/-Grafana-333333?style=flat&logo=grafana)![FastAPI](https://img.shields.io/badge/-FastAPI-333333?style=flat&logo=fastapi)![React](https://img.shields.io/badge/-React-333333?style=flat&logo=react)![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-333333?style=flat&logo=postgresql)![Apache Superset](https://img.shields.io/badge/-Superset-333333?style=flat&logo=apache)
-***
-👥 How I lead
-
-Quality is a team sport. QA engineers sit inside product squads, not at the end of a pipeline.
-Platforms over heroics. If a task is done twice, it becomes a service, a dashboard or an agent.
-Data over opinions. Capacity, coverage and defect trends are visible to everyone, all the time.
-Learn in public. The team experiments with new AI tooling early and shares what works.
-
-***
-✍️ Writing & talks
-
-🎤 AI Model Lab: a unified platform for AI model exploration and evaluation. BrowserStack Meetup, Pune (2026). It takes beginners from LLM basics to evaluation with DeepEval, MCP and local models on Ollama. 
-📝 The Truth Stack: a five-layer, triangulation-based framework for agentic QA
-📝 QA intelligence with open-source BI (Apache Superset)
-📝 System prompt testing: catching regressions with diff analysis and adversarial testing
-
-👉 More on Medium and LinkedIn
-
-***
-🤝 Let's talk if you're…
-
-figuring out how to test an LLM agent or MCP server
-choosing between evaluation and observability tools (DeepEval, LangSmith, Langfuse, Braintrust)
-scaling a QA team or turning test automation into a platform
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/nagamnaidu/"><img src="https://img.shields.io/badge/Say%20hi%20on%20LinkedIn-0A66C2?style=for-the-badge&logo=linkedin" /></a>
-</p>
-
-<p align="center"><i>"Evaluation is QA for AI."</i></p>
+Open to conversations on AI evaluation, agentic QA and building quality engineering platforms.
+[LinkedIn](https://www.linkedin.com/in/nagamnaidu/) · [Medium](https://medium.com/@jdnaidu15)

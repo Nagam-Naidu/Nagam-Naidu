@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/nagamnaidu/"><img src="https://img.shields.io/badge/LinkedIn-nagamnaidu-0A66C2?style=for-the-badge&logo=linkedin" /></a>
-  <a href="https://medium.com/@YOUR_HANDLE"><img src="https://img.shields.io/badge/Medium-Read%20my%20articles-000000?style=for-the-badge&logo=medium" /></a>
+  <a href="https://medium.com/@jdnaidu15"><img src="https://img.shields.io/badge/Medium-Read%20my%20articles-000000?style=for-the-badge&logo=medium" /></a>
   <img src="https://img.shields.io/badge/📍-Pune,%20India-555555?style=for-the-badge" />
 </p>
 
